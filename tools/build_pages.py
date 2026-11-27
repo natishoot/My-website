@@ -62,7 +62,7 @@ PRESTATIONS = [
              ("Déplacement à domicile — soirée", "Île-de-France, à partir de 20 h — portrait individuel, grossesse, boudoir", "100 €", "", ""),
          ]),
      ],
-     "photos": [("portrait", 12), ("grossesse", 6)], "series": ["portrait", "grossesse"]},
+     "photos": [("portrait", 12), ("presta-portrait", 3), ("grossesse", 6)], "series": ["portrait", "grossesse"]},
     {"k": "evenements-mariages", "n": "02", "t": "Événements", "em": "& mariages", "sub": "Fêtes, galas, cérémonies",
      "type": "Événement / mariage", "from": "Dès 300 €", "cover": "portrait-32", "home_img": ("src", "images/portrait-32.jpg"),
      "items": ["Galas, compétitions sportives", "Conventions & cosplay", "Mariages & anniversaires",
