@@ -279,7 +279,7 @@ def build_series():
   <div><div class="eyebrow">Série</div><h1>{s['t']} <em>en images</em></h1></div>
   <div><p class="lead">{s['d']}. Cliquez sur une photo pour l’afficher en grand, format d’origine.</p>
   <div class="meta"><div><b>{total}</b><span class="mono">photos</span></div></div>
-  <div class="cta"><a class="btn solid" href="../index.html#devis">Demander un devis →</a><a class="btn" href="{PORTFOLIO}{s['parts'][0][2]}" target="_blank" rel="noopener">Portfolio Adobe ↗</a></div></div>
+  <div class="cta"><a class="btn solid" href="../index.html#devis">Demander un devis →</a><a class="btn" href="https://instagram.com/tfl.971" target="_blank" rel="noopener">Instagram @tfl.971 ↗</a></div></div>
 </section>"""]
         for label, pics, _ in parts:
             if len(parts) > 1:
