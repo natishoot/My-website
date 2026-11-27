@@ -144,7 +144,7 @@
 }
 </script>
 <link rel="preconnect" href="https://cdn.myportfolio.com">
-<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm');</script>
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('ns-intro'))document.documentElement.classList.add('seen');sessionStorage.setItem('ns-intro','1')}catch(e){}if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm');</script>
 <style>
 @font-face{font-family:'Anton';src:url(fonts/anton-400.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Instrument Serif';src:url(fonts/instrument-serif-400-italic.woff2) format('woff2');font-style:italic;font-weight:400;font-display:swap}
@@ -240,7 +240,7 @@ html.js:not(.rm) .loader{display:grid}
 
 /* hero */
 .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#000}
-.hero .slides{position:absolute;inset:0}
+.hero .slides{position:absolute;inset:0;z-index:0}
 .hero .slide{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 0 0 0)}
 .hero .slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.75) 100%);pointer-events:none}
@@ -569,6 +569,39 @@ h1,h2,h3,.h2,.big,blockquote,.marquee .item,.word{letter-spacing:.012em!importan
 :root{color-scheme:dark}
 @media (max-width:760px),(hover:none){.grain{display:none}}
 @media (max-width:560px){.series .h-track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* conversion : accroche, bouton devis mobile, avis */
+html.seen .loader{display:none!important}
+.hero .tag{bottom:calc(clamp(64px,15vw,290px)*.86 + 34px);transform:none;align-items:flex-end}
+.hero .hud.bl{display:none}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:70%;z-index:2;pointer-events:none;background:linear-gradient(to top,rgba(11,10,9,.85),rgba(11,10,9,.45) 50%,transparent)}
+.hero .tag .lead{display:grid;gap:14px;max-width:560px;text-shadow:0 1px 14px rgba(0,0,0,.6)}
+.hero .tag .kick{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:#fff}
+.hero .tag .kick b{color:var(--acc2);font-weight:500}
+.hero .tag .cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:4px}
+.hero .tag .cta .btn{color:#fff}.hero .tag .cta .btn:hover{color:#000}
+.hero .tag .cta small{font-size:13px;color:#e6dfd4}
+.mcta{display:none}
+@media (max-width:760px){
+  .hero .tag{bottom:calc(clamp(64px,15vw,290px)*.86 + 22px)}
+  .mcta{display:flex;position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:440;height:52px;border-radius:999px;background:var(--acc);color:#000;font-size:15px;font-weight:600;letter-spacing:.02em;justify-content:center;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .45s var(--ease)}
+  .mcta.on{transform:none}
+  body.menu-open .mcta{transform:translateY(140%)}
+  footer.site{padding-bottom:calc(var(--pad) + 76px)}
+  .hero .tag .cta small{display:none}
+}
+.reviews{padding:clamp(70px,9vw,140px) var(--pad);border-top:1px solid var(--line)}
+.reviews .top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(30px,4vw,56px)}
+.reviews h2{font:400 clamp(38px,5.2vw,88px)/.92 var(--disp);text-transform:uppercase;margin-top:18px}
+.reviews h2 em{color:var(--acc);font-size:.8em}
+.reviews .score{display:flex;align-items:center;gap:12px;color:#e6dfd4;font-size:15px}
+.reviews .stars{color:var(--acc2);letter-spacing:.12em;font-size:18px}
+.reviews ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.reviews li{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:clamp(22px,2.2vw,32px);display:flex;flex-direction:column;gap:18px}
+.reviews blockquote{font:italic 400 clamp(19px,1.6vw,24px)/1.3 var(--serif);color:var(--ink)}
+.reviews cite{font-style:normal;color:var(--mute);font-size:14px;margin-top:auto}
+.reviews cite b{color:var(--ink);font-weight:500}
+.reviews .foot{margin-top:clamp(24px,3vw,40px);display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+@media (max-width:900px){.reviews ul{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -602,6 +635,7 @@ h1,h2,h3,.h2,.big,blockquote,.marquee .item,.word{letter-spacing:.012em!importan
   <div class="mono">Instagram — @tfl.971</div>
 </nav>
 
+<a href="#devis" class="mcta" data-devis>Demander un devis <span class="arr">→</span></a>
 <main id="top">
 <section class="hero" aria-label="Accueil">
   <div class="slides" id="slides"></div>
@@ -611,7 +645,11 @@ h1,h2,h3,.h2,.big,blockquote,.marquee .item,.word{letter-spacing:.012em!importan
   <div class="hud bl mono" aria-hidden="true"><span id="frame">IMG 0001</span><span id="fcat">Portrait</span></div>
   <div class="hud br mono" aria-hidden="true"><span>Paris — FR</span><span>48.85°N 2.35°E</span></div>
   <div class="tag">
-    <p>Natan, photographe à Paris. Je capte <em>ce qui ne se rejoue pas</em> — un regard, une scène, une seconde de lumière.</p>
+    <div class="lead">
+      <p class="kick">Photographe &amp; vidéaste <b>·</b> Paris &amp; Île&#8209;de&#8209;France</p>
+      <p>Portrait, grossesse, événements, mariages, mode, concerts et corporate. Je capte <em>ce qui ne se rejoue pas</em> — un regard, une scène, une seconde de lumière.</p>
+      <div class="cta"><a href="#devis" class="btn mag" data-devis>Demander un devis <span class="arr">→</span></a><small>Séances dès 150 € · réponse sous 48 h</small></div>
+    </div>
     <div class="scroll-cue mono"><span></span>Défiler</div>
   </div>
   <h1 aria-label="NatiShoot"><span aria-hidden="true">NATISHOOT</span></h1>
@@ -712,6 +750,19 @@ h1,h2,h3,.h2,.big,blockquote,.marquee .item,.word{letter-spacing:.012em!importan
   <!-- SOLIDAIRE:START -->
   <div class="callout home"><p>Vous êtes une association ou un artiste indépendant ? Vous pouvez bénéficier d’un tarif solidaire. Demandez un devis personnalisé.</p><a href="#devis" class="btn mag" data-devis>Demander un devis <span class="arr">→</span></a></div>
   <!-- SOLIDAIRE:END -->
+</section>
+
+<section class="reviews" id="avis" aria-label="Avis clients">
+  <div class="top">
+    <div><div class="eyebrow">04 — Avis clients</div><h2>Ils en <em>parlent</em></h2></div>
+    <div class="score" data-fade><span class="stars" aria-hidden="true">★★★★★</span><span>5 / 5 — 8 avis Google</span></div>
+  </div>
+  <ul>
+    <li data-fade><blockquote>« Nous avons passé un excellent moment, dans une super ambiance, au point de ne pas voir le temps passer ! […] Je recommande vivement Natan à toute personne qui recherche un photographe talentueux, à l’écoute et soucieux de la qualité de son travail. »</blockquote><cite><b>Marina</b> · shooting portrait</cite></li>
+    <li data-fade><blockquote>« Un photographe professionnel, à l’écoute, avec une vraie vision et une excellente direction artistique. Il a su comprendre mon concept, le mettre en lumière et proposer des idées originales pour sublimer mon image. »</blockquote><cite><b>Ladyshine</b> · make-up artist</cite></li>
+    <li data-fade><blockquote>« Photographe professionnel sérieux, à l’écoute et sait mettre à l’aise, capture de magnifiques photos. Je recommande fortement ! »</blockquote><cite><b>Peterson</b> · client</cite></li>
+  </ul>
+  <div class="foot"><a href="https://www.google.com/maps?cid=16828960184044848929" class="btn" target="_blank" rel="noopener">Voir tous les avis Google <span class="arr">↗</span></a><a href="#devis" class="btn mag" data-devis>Demander un devis <span class="arr">→</span></a></div>
 </section>
 
 <div class="marquee alt" data-dir="1" aria-hidden="true"><div class="track">
@@ -937,7 +988,7 @@ const SERIES=[
  {k:'defile',src:'images/defile-08-900.jpg',n:8,d:'Podiums & mode'},
  {k:'concerts',img:'co1',n:41,d:'Scène, festivals, artistes'},
  {k:'cosplay',img:'cs6',n:46,d:'Conventions & personnages'},
- {k:'grossesse',img:'gr1',n:17,d:'Maternité, lumière douce'},
+ {k:'grossesse',img:'gr1',n:18,d:'Maternité, lumière douce'},
  {k:'sport',img:'sp5',n:11,d:'Boxe, football, action'},
  {k:'reportage',img:'ma9',n:11,d:'Rue, manifestations'},
  {k:'lifestyle',img:'di12',n:18,d:'Voyage, food, Paris'}
@@ -954,7 +1005,7 @@ const isTouch=matchMedia('(hover:none)').matches;
 // hero slides
 $('#slides').innerHTML=HERO.map((id,i)=>`<div class="slide" style="z-index:${HERO.length-i}"><img src="${U(id,1920)}" srcset="${U(id,1200)} 1200w, ${U(id,1920)} 1920w" sizes="100vw" alt="${ALT(id)}" ${i?'loading="lazy"':'fetchpriority="high"'}></div>`).join('');
 // loader burst
-$('#burst').innerHTML=['po13','co1','cs6','gr1','sp5','po45','ma9','po30','co12','po68'].map(id=>`<img src="${U(id,600)}" alt="">`).join('');
+$('#burst').innerHTML=['po13','co1','po45','po30'].map(id=>`<img src="${U(id,600)}" alt="">`).join('');
 // floaters
 $('#floaters').innerHTML=['po30','co12','po68'].map(id=>`<figure data-speed><img src="${U(id,600)}" alt="" loading="lazy"></figure>`).join('');
 // series cards
@@ -1021,10 +1072,10 @@ form.addEventListener('submit',async e=>{e.preventDefault();form.classList.add('
   finally{form.classList.remove('sending')}});
 // arrivée depuis une autre page : index.html?type=…#devis
 const qt=new URLSearchParams(location.search).get('type');
-if(location.hash==='#devis'||qt)setTimeout(()=>{const c=$('#contact');c&&c.scrollIntoView();open(qt)},document.documentElement.classList.contains('rm')?600:3600);}
+if(location.hash==='#devis'||qt)setTimeout(()=>{const c=$('#contact');c&&c.scrollIntoView();open(qt)},document.documentElement.classList.contains('rm')||document.documentElement.classList.contains('seen')?600:1500);}
 
 /* ============ BANDEAU : fond fumé dès qu'on quitte le haut de page ============ */
-{const nav=$('.nav');const upd=()=>nav.classList.toggle('solid',scrollY>80);addEventListener('scroll',upd,{passive:true});upd();}
+{const nav=$('.nav'),mc=$('.mcta');const upd=()=>{nav.classList.toggle('solid',scrollY>80);mc.classList.toggle('on',scrollY>innerHeight*.6)};addEventListener('scroll',upd,{passive:true});upd();}
 
 /* ============ MOBILE MENU ============ */
 const burger=$('.burger'),mm=$('.mmenu');let mOpen=false;
@@ -1059,22 +1110,25 @@ function initMotion(){
   // LOADER
   const bImgs=$$('#burst img');const cnt={v:0};
   const tl=gsap.timeline();
-  tl.set(bImgs,{opacity:0})
-    .to(cnt,{v:100,duration:2.4,ease:'power3.inOut',onUpdate:()=>$('#count').textContent=String(Math.round(cnt.v)).padStart(3,'0')},0);
-  bImgs.forEach((im,i)=>tl.set(im,{opacity:1,zIndex:i},.15+i*.22));
-  tl.to('#burst',{scale:1.15,duration:2.4,ease:'none'},0)
-    .add(()=>{$('.loader .meta b').textContent='Déclenchement.'},2.2)
-    .fromTo('.loader',{clipPath:'inset(0% 0% 0% 0%)'},{clipPath:'inset(0% 0% 100% 0%)',duration:1.1,ease:'expo.inOut'},2.55)
-    .set('.loader',{display:'none'})
-    .from(heroChars,{yPercent:110,rotate:6,duration:1.4,stagger:.05,ease:'expo.out'},2.9)
-    .from('.hero .slide:first-child img',{scale:1.5,duration:2.4,ease:'expo.out'},2.55)
-    .from('.vf i',{scale:3,opacity:0,duration:1.1,stagger:.06,ease:'expo.out'},3.1)
-    .from('.vf .af',{scale:2.2,opacity:0,duration:.6,ease:'back.out(3)'},3.5)
-    .from('.hud,.hero .tag>*',{opacity:0,y:18,duration:.9,stagger:.07,ease:'expo.out'},3.3)
-    .from('.nav>*',{y:-30,opacity:0,duration:.9,stagger:.08,ease:'expo.out'},3.3)
+  const SEEN=document.documentElement.classList.contains('seen'),T=SEEN?0:.75; // T : fin de l'intro, début du héros
+  tl.set(bImgs,{opacity:0});
+  if(!SEEN){
+    tl.to(cnt,{v:100,duration:.8,ease:'power3.inOut',onUpdate:()=>$('#count').textContent=String(Math.round(cnt.v)).padStart(3,'0')},0);
+    bImgs.forEach((im,i)=>tl.set(im,{opacity:1,zIndex:i},.05+i*.17));
+    tl.to('#burst',{scale:1.1,duration:.9,ease:'none'},0)
+      .add(()=>{$('.loader .meta b').textContent='Déclenchement.'},.6)
+      .fromTo('.loader',{clipPath:'inset(0% 0% 0% 0%)'},{clipPath:'inset(0% 0% 100% 0%)',duration:.6,ease:'expo.inOut'},T);
+  }
+  tl.set('.loader',{display:'none'})
+    .from(heroChars,{yPercent:110,rotate:6,duration:1.2,stagger:.04,ease:'expo.out'},T+.2)
+    .from('.hero .slide:first-child img',{scale:1.5,duration:2,ease:'expo.out'},T)
+    .from('.vf i',{scale:3,opacity:0,duration:1,stagger:.06,ease:'expo.out'},T+.35)
+    .from('.vf .af',{scale:2.2,opacity:0,duration:.6,ease:'back.out(3)'},T+.7)
+    .from('.hud,.hero .tag .lead>*,.hero .tag .scroll-cue',{opacity:0,y:18,duration:.9,stagger:.07,ease:'expo.out'},T+.45)
+    .from('.nav>*',{y:-30,opacity:0,duration:.9,stagger:.08,ease:'expo.out'},T+.45)
     .add(()=>{heroTimer=setInterval(next,4200)});
   // lock scroll during loader
-  window.lenis&&lenis.stop();tl.add(()=>window.lenis&&lenis.start(),2.9);
+  window.lenis&&lenis.stop();tl.add(()=>window.lenis&&lenis.start(),T+.2);
 
   // hero parallax on scroll
   gsap.to('.hero .slides',{yPercent:25,scale:1.08,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
